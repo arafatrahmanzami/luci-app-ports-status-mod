@@ -1,0 +1,551 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-ports-status-mod 1.0.15\n"
+"POT-Creation-Date: 2026-12-08 01:02+0000\n"
+"PO-Revision-Date: 2026-12-08 01:02+0000\n"
+"Last-Translator: ntbowen <ntbowen@users.noreply.github.com>\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:386
+msgid "%s (H)"
+msgstr "%s（半）"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:453
+msgid "(no interfaces attached)"
+msgstr "（接口未连接）"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1567
+msgctxt "port status"
+msgid "Active"
+msgstr "活跃"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:916
+msgid "Backup contains: %d port"
+msgid_plural "Backup contains: %d ports"
+msgstr[0] "备份包含：%d 个端口"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:983
+msgid "Backup creation failed: %s"
+msgstr "备份创建失败：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:977
+msgid "Backup file created: %s"
+msgstr "备份文件已创建：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:950
+msgid "Backup file is corrupted: %s"
+msgstr "备份文件已损坏：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:980
+msgid "Backup write verification failed!"
+msgstr "备份写入验证失败！"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:868
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:924
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1030
+msgid "Cancel"
+msgstr "取消"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:614
+msgid "Cannot make config file writable. Check /etc permissions."
+msgstr "无法使配置文件可写。请检查 /etc 权限。"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:595
+msgid "Cannot save empty configuration"
+msgstr "无法保存空配置"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1151
+msgid "Carrier"
+msgstr "链路载波"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:774
+msgid "Change port state"
+msgstr "更改端口状态"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:796
+msgid "Changing port state is available only for LAN ports"
+msgstr "只有 LAN 端口才能更改端口状态"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1178
+msgid "Checking SFP / PoE..."
+msgstr "正在检查 SFP / PoE……"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1232
+msgid "Click to edit label"
+msgstr "点击编辑标签"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1185
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1224
+msgid "Close"
+msgstr "关闭"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:432
+msgid "Collisions seen"
+msgstr "发现冲突"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:967
+msgid "Config file is corrupted, cannot create backup"
+msgstr "配置文件已损坏，无法创建备份"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:829
+msgid "Configuration file not found"
+msgstr "未找到配置文件"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:938
+msgid "Configuration restored from backup. Reloading..."
+msgstr "已从备份恢复配置。正在重新加载……"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:875
+msgid "Configuration restored successfully. Reloading..."
+msgstr "配置已成功恢复。正在重新加载……"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:855
+msgid "Configuration validation failed"
+msgstr "配置验证失败"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:414
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1601
+msgid "Connected"
+msgstr "已连接"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:991
+msgid "Create backup .bak"
+msgstr "创建 .bak 备份"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:764
+msgid "Device: %s"
+msgstr "设备：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:789
+msgid "Disable port"
+msgstr "禁用端口"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:785
+msgid "Disable this port"
+msgstr "禁用此端口"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1076
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1558
+msgctxt "port status"
+msgid "Disabled"
+msgstr "已禁用"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1071
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1553
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1561
+msgctxt "port status"
+msgid "Down"
+msgstr "断开"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:832
+msgid "Download error: %s"
+msgstr "下载错误：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1149
+msgid "Duplex"
+msgstr "双工"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:693
+msgid "Edit Port Label"
+msgstr "编辑端口标签"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:781
+msgid "Enable port"
+msgstr "启用端口"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:777
+msgid "Enable this port"
+msgstr "启用此端口"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:803
+msgid "Enter description (optional):"
+msgstr "输入描述（可选）："
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:801
+msgid "Enter new label for this port:"
+msgstr "输入此端口的新标签："
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1097
+msgid "Error changing port status"
+msgstr "更改端口状态时出错"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:953
+msgid "Error reading backup: %s"
+msgstr "读取备份出错：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:986
+msgid "Error reading config: %s"
+msgstr "读取配置出错：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1093
+msgid "Failed to change port status"
+msgstr "更改端口状态失败"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1222
+msgid "Failed to load details: %s"
+msgstr "加载详情失败：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:860
+msgid "File contains: %d port"
+msgid_plural "File contains: %d ports"
+msgstr[0] "文件包含：%d 个端口"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:881
+msgid "File restore failed: %s"
+msgstr "文件恢复失败：%s"
+
+#: root/usr/share/rpcd/acl.d/luci-app-ports-status-mod.json:3
+msgid "Grant access to ports-status-mod RPC methods"
+msgstr "授予访问 ports-status-mod RPC 方法的权限"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1167
+msgid "Hardware statistics"
+msgstr "硬件统计"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1079
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1564
+msgctxt "port status"
+msgid "Idle"
+msgstr "空闲"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1147
+msgid "Interface"
+msgstr "接口"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:889
+msgid "Invalid JSON file: %s"
+msgstr "JSON 文件无效：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:911
+msgid "Invalid backup configuration"
+msgstr "备份配置无效"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:596
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:965
+msgid "Invalid configuration"
+msgstr "配置无效"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:851
+msgid "Invalid configuration format"
+msgstr "配置格式无效"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:768
+msgid "Label max 9 chars, description max 50 chars."
+msgstr "标签最多 9 个字符，描述最多 50 个字符。"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1148
+msgid "Link speed"
+msgstr "链路速率"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1142
+msgid "Loading..."
+msgstr "正在加载……"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1153
+msgid "MAC"
+msgstr "MAC"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1152
+msgid "MTU"
+msgstr "MTU"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1216
+msgid "No SFP or PoE data for this port."
+msgstr "此端口没有 SFP 或 PoE 数据。"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:904
+msgid "No backup file found"
+msgstr "未找到备份文件"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:960
+msgid "No config file to backup"
+msgstr "没有可备份的配置文件"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:441
+msgid "No zone assigned"
+msgstr "未指定区域"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1150
+msgid "Operstate"
+msgstr "运行状态"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:766
+msgid "Original label: %s"
+msgstr "原始标签：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:473
+msgid "Part of network:"
+msgid_plural "Part of networks:"
+msgstr[0] "属于以下网络："
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:441
+msgid "Part of zone %q"
+msgstr "属于区域 %q"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1206
+msgid "PoE Status"
+msgstr "PoE 状态"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1440
+msgid "Port %d"
+msgstr "端口 %d"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1221
+msgid "Port Details"
+msgstr "端口详情"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1141
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1180
+msgid "Port Details: %s"
+msgstr "端口详情：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:521
+msgid "Port config file is corrupted. Use \"Restore backup .bak\" from edit modal."
+msgstr "端口配置文件已损坏。请在编辑弹窗中使用“恢复 .bak 备份”。"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:528
+msgid "Port config parse error. Use \"Restore backup .bak\" from edit modal."
+msgstr "端口配置解析错误。请在编辑弹窗中使用“恢复 .bak 备份”。"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1104
+msgid "Port configuration saved successfully"
+msgstr "端口配置已成功保存"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1090
+msgid "Port has been disabled successfully"
+msgstr "端口已成功禁用"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1090
+msgid "Port has been enabled successfully"
+msgstr "端口已成功启用"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:475
+msgid "Port is not part of any network"
+msgstr "端口不属于任何网络"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1357
+msgid "Port order saved"
+msgstr "端口顺序已保存"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1392
+msgid "Port status"
+msgstr "端口状态"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:183
+msgid "RX power"
+msgstr "接收光功率"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:425
+msgid "Receive dropped"
+msgstr "接收丢包"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:424
+msgid "Receive errors"
+msgstr "接收错误"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:421
+msgid "Received bytes"
+msgstr "已接收字节数"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:423
+msgid "Received multicast"
+msgstr "已接收组播"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:422
+msgid "Received packets"
+msgstr "已接收数据包"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:885
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:946
+msgid "Restore"
+msgstr "恢复"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:815
+msgid "Restore Original"
+msgstr "恢复原始值"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:994
+msgid "Restore backup .bak"
+msgstr "恢复 .bak 备份"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:858
+msgid "Restore configuration"
+msgstr "恢复配置"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:915
+msgid "Restore configuration from backup file? This will overwrite current settings."
+msgstr "要从备份文件恢复配置吗？这将覆盖当前设置。"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:942
+msgid "Restore failed: %s"
+msgstr "恢复失败：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:914
+msgid "Restore from backup"
+msgstr "从备份恢复"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1194
+msgid "SFP Module"
+msgstr "SFP 模块"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1111
+msgid "Save"
+msgstr "保存"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:992
+msgid "Save .json file"
+msgstr "保存 .json 文件"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:587
+msgid "Save operation locked"
+msgstr "保存操作已被锁定"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:623
+msgid "Save verification failed - file content mismatch!"
+msgstr "保存验证失败——文件内容不匹配！"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1059
+msgid "Saving configuration..."
+msgstr "正在保存配置……"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1639
+msgid "Show port details"
+msgstr "显示端口详情"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:391
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1601
+msgid "Speed: %d Mbit/s, Duplex: %s"
+msgstr "速度：%d Mbit/s，双工：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:179
+msgid "TX bias"
+msgstr "发送偏置电流"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:181
+msgid "TX power"
+msgstr "发送光功率"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:175
+msgid "Temperature"
+msgstr "温度"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1207
+msgid "This port is PoE-capable. Status: %s"
+msgstr "此端口支持 PoE。状态：%s"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:859
+msgid "This will overwrite current ports configuration. Continue?"
+msgstr "这将覆盖当前端口配置。是否继续？"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:430
+msgid "Transmit dropped"
+msgstr "发送丢包"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:429
+msgid "Transmit errors"
+msgstr "发送错误"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:427
+msgid "Transmitted bytes"
+msgstr "已发送字节数"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:428
+msgid "Transmitted packets"
+msgstr "已发送数据包"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1571
+msgctxt "port status"
+msgid "Unknown"
+msgstr "未知"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:993
+msgid "Upload .json file"
+msgstr "上传 .json 文件"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:770
+msgid "User settings are saved to the /etc/user_defined_ports.json file."
+msgstr "用户设置保存在 /etc/user_defined_ports.json 文件中。"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:934
+msgid "Verification failed"
+msgstr "验证失败"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:177
+msgid "Voltage"
+msgstr "电压"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1151
+msgctxt "carrier state"
+msgid "absent"
+msgstr "不存在"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:159
+msgctxt "operstate"
+msgid "dormant"
+msgstr "休眠"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:157
+msgctxt "operstate"
+msgid "down"
+msgstr "已断开"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:141
+msgid "full duplex"
+msgstr "全双工"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:143
+msgid "half duplex"
+msgstr "半双工"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:161
+msgctxt "operstate"
+msgid "lower layer down"
+msgstr "下层链路断开"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:414
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1602
+msgid "no link"
+msgstr "未连接"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:163
+msgctxt "operstate"
+msgid "not present"
+msgstr "不存在"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1151
+msgctxt "carrier state"
+msgid "present"
+msgstr "存在"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:191
+msgctxt "PoE status"
+msgid "supported"
+msgstr "支持"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1629
+msgid "swconfig port"
+msgstr "swconfig 端口"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:134
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:145
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:147
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1148
+msgid "unknown"
+msgstr "未知"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:165
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:167
+msgctxt "operstate"
+msgid "unknown"
+msgstr "未知"
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:155
+msgctxt "operstate"
+msgid "up"
+msgstr "已启动"

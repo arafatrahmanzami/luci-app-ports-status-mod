@@ -2,7 +2,8 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-ports-status-mod
 PKG_VERSION:=1.0.15
-PKG_RELEASE:=1
+PKG_RELEASE:=2
+PKG_PO_VERSION:=$(PKG_VERSION)-r$(PKG_RELEASE)
 
 LUCI_TITLE:=LuCI app for enhanced port status monitoring
 LUCI_DESCRIPTION:=Modified port status with labels, descriptions, drag-drop ordering, port enable/disable, and status dots.
