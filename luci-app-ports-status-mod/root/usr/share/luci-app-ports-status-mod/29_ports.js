@@ -129,6 +129,68 @@ function isString(v)
 	return typeof(v) === 'string' && v !== '';
 }
 
+function translateUnknown(value)
+{
+	return (value == null || value === '' || value === 'unknown') ? _('unknown') : value;
+}
+
+function translateDuplex(duplex)
+{
+	switch (duplex) {
+	case 'full':
+		return _('full duplex');
+	case 'half':
+		return _('half duplex');
+	case 'unknown':
+		return _('unknown');
+	default:
+		return duplex || _('unknown');
+	}
+}
+
+function translateOperstate(operstate)
+{
+	switch (operstate) {
+	case 'up':
+		return _('up', 'operstate');
+	case 'down':
+		return _('down', 'operstate');
+	case 'dormant':
+		return _('dormant', 'operstate');
+	case 'lowerlayerdown':
+		return _('lower layer down', 'operstate');
+	case 'notpresent':
+		return _('not present', 'operstate');
+	case 'unknown':
+		return _('unknown', 'operstate');
+	default:
+		return operstate || _('unknown', 'operstate');
+	}
+}
+
+function translateSfpKey(key)
+{
+	switch (key) {
+	case 'temperature':
+		return _('Temperature');
+	case 'voltage':
+		return _('Voltage');
+	case 'tx_bias':
+		return _('TX bias');
+	case 'tx_power':
+		return _('TX power');
+	case 'rx_power':
+		return _('RX power');
+	default:
+		return key;
+	}
+}
+
+function translatePoeStatus(status)
+{
+	return status === 'supported' ? _('supported', 'PoE status') : status;
+}
+
 function resolveVLANChain(ifname, bridges, mapping)
 {
 	while (!mapping[ifname]) {
@@ -320,27 +382,32 @@ function buildInterfaceMapping(zones, networks) {
 	return portmap;
 }
 
+function formatDuplexSpeedText(text, duplex) {
+	return duplex == 'half' ? _('%s (H)').format(text) : text;
+}
+
 function formatSpeed(carrier, speed, duplex) {
 	if ((speed > 0) && duplex) {
-		var d = (duplex == 'half') ? '\u202f(H)' : '',
-		    e = E('span', { 'title': _('Speed: %d Mbit/s, Duplex: %s').format(speed, duplex) });
+		var e = E('span', { 'title': _('Speed: %d Mbit/s, Duplex: %s').format(speed, translateDuplex(duplex)) }),
+		    text;
 
 		switch (true) {
 		case (speed < 1000):
-			e.innerText = '%d\u202fM%s'.format(speed, d);
+			text = '%d\u202fM'.format(speed);
 			break;
 		case (speed == 1000):
-			e.innerText = '1\u202fGbE' + d;
+			text = '1\u202fGbE';
 			break;
 		case (speed >= 1e6 && speed < 1e9):
-			e.innerText = '%f\u202fTbE'.format(speed / 1e6);
+			text = '%f\u202fTbE'.format(speed / 1e6);
 			break;
 		case (speed >= 1e9):
-			e.innerText = '%f\u202fPbE'.format(speed / 1e9);
+			text = '%f\u202fPbE'.format(speed / 1e9);
 			break;
-		default: e.innerText = '%f\u202fGbE'.format(speed / 1000);
+		default: text = '%f\u202fGbE'.format(speed / 1000);
 		}
 
+		e.innerText = formatDuplexSpeedText(text, duplex);
 		return e;
 	}
 
@@ -415,24 +482,24 @@ function validatePortsConfig(config) {
 		console.error('Config is null or undefined');
 		return false;
 	}
-	
+
 	if (!Array.isArray(config)) {
 		console.error('Config is not an array');
 		return false;
 	}
-	
+
 	if (config.length === 0) {
 		console.error('Config is empty array');
 		return false;
 	}
-	
+
 	for (var i = 0; i < config.length; i++) {
 		if (!config[i].device || typeof config[i].device !== 'string') {
 			console.error('Invalid device field at index', i);
 			return false;
 		}
 	}
-	
+
 	console.log('Config validation passed:', config.length, 'ports');
 	return true;
 }
@@ -517,18 +584,18 @@ function verifyFileSaved(filepath, expectedContent) {
 function saveUserPorts(ports) {
 	if (CONFIG_LOCK) {
 		console.warn('Save operation already in progress, skipping...');
-		return Promise.reject(new Error('Save operation locked'));
+		return Promise.reject(new Error(_('Save operation locked')));
 	}
-	
+
 	CONFIG_LOCK = true;
-	
+
 	if (!ports || !Array.isArray(ports) || ports.length === 0) {
 		CONFIG_LOCK = false;
 		console.error('Refusing to save empty or invalid configuration');
 		ui.addNotification(null, E('p', _('Cannot save empty configuration')), 'error');
-		return Promise.reject(new Error('Invalid configuration'));
+		return Promise.reject(new Error(_('Invalid configuration')));
 	}
-	
+
 	var config = ports.map(function(port) {
 		return {
 			device: port.device,
@@ -538,9 +605,9 @@ function saveUserPorts(ports) {
 			description: port.description || ''
 		};
 	});
-	
+
 	var jsonContent = JSON.stringify(config, null, 2);
-	
+
 	return ensureFileWritable(USER_PORTS_FILE).then(function(writable) {
 		if (!writable) {
 			CONFIG_LOCK = false;
@@ -575,20 +642,20 @@ function mergePortConfigs(detectedPorts, userConfig) {
 		console.log('No valid user config, using detected ports');
 		return detectedPorts;
 	}
-	
+
 	var userMap = {};
 	userConfig.forEach(function(p) {
 		if (p && p.device) {
 			userMap[p.device] = p;
 		}
 	});
-	
+
 	var merged = [];
 	var addedDevices = {};
-	
+
 	userConfig.forEach(function(userPort) {
 		if (!userPort || !userPort.device) return;
-		
+
 		var detected = detectedPorts.find(function(p) { return p.device === userPort.device; });
 		if (detected) {
 			merged.push({
@@ -615,19 +682,19 @@ function mergePortConfigs(detectedPorts, userConfig) {
 			});
 		}
 	});
-	
+
 	console.log('Merged config: detected=' + detectedPorts.length + ', user=' + userConfig.length + ', result=' + merged.length);
 	return merged;
 }
 
 function showEditLabelModal(port, labelElement, descriptionElement, statusElement, ports) {
 	poll.stop();
-	
+
 	var modalTitle = _('Edit Port Label');
 	var currentLabel = port.label || port.device;
 	var currentDescription = port.description || '';
 	var originalLabel = port.originalLabel || port.device;
-	
+
 	var statusRadioUp = E('input', {
 		'type': 'radio',
 		'name': 'port_status',
@@ -635,7 +702,7 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 		'id': 'port-status-up',
 		'disabled': true
 	});
-	
+
 	var statusRadioDown = E('input', {
 		'type': 'radio',
 		'name': 'port_status',
@@ -643,20 +710,20 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 		'id': 'port-status-down',
 		'disabled': true
 	});
-	
+
 	var isLanPort = false;
-	
+
 	L.resolveDefault(callGetPortsStatus(), {}).then(function(portsStatus) {
 		var deviceForStatus = port.device.split('@')[0];
 		var operstate = portsStatus[deviceForStatus];
-		
+
 		if (operstate !== undefined) {
 			isLanPort = true;
 			statusRadioUp.disabled = false;
 			statusRadioDown.disabled = false;
-			
+
 			var isCurrentlyEnabled = (operstate !== 'disabled');
-			
+
 			if (isCurrentlyEnabled) {
 				statusRadioUp.checked = true;
 			} else {
@@ -669,13 +736,13 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 				msgElement.style.display = 'block';
 			}
 		}
-		
+
 		console.log('Modal opened for port:', port.device);
 		console.log('Device for status lookup:', deviceForStatus);
 		console.log('Operstate from rpcd:', operstate);
 		console.log('isLanPort (enabled):', isLanPort);
 	});
-	
+
 	var labelInputEl = E('input', {
 		'type': 'text',
 		'class': 'cbi-input-text',
@@ -684,28 +751,25 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 		'placeholder': port.device,
 		'maxlength': '9'
 	});
-	
+
 	var descriptionInputEl = E('input', {
 		'type': 'text',
 		'class': 'cbi-input-text',
 		'value': currentDescription,
 		'style': 'width: 100%; margin-bottom: 1em;',
-		'placeholder': _(''),
 		'maxlength': '50'
 	});
-	
+
 	var infoText = E('p', { 'style': 'margin: 0.5em 0; font-size: 90%; color: var(--text-color-secondary);' }, [
-		_('Device')+': ',
-		E('strong', {}, port.device),
+		E('strong', {}, _('Device: %s').format(port.device)),
 		E('br'),
-		_('Original label')+': ',
-		E('strong', {}, originalLabel),
+		E('strong', {}, _('Original label: %s').format(originalLabel)),
 		E('br'),
 		E('small', {}, _('Label max 9 chars, description max 50 chars.')),
 		E('br'),
 		E('small', {}, _('User settings are saved to the /etc/user_defined_ports.json file.'))
 	]);
-	
+
 	var statusSection = [
 		E('p', { 'style': 'margin-top: 1em;' }, _('Change port state')),
 		E('div', { 'style': 'margin-bottom: 1em;' }, [
@@ -725,21 +789,21 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 				_('Disable port')
 			])
 		]),
-		E('div', { 
+		E('div', {
 			'id': 'port-status-message',
-			'style': 'margin-top: 8px; padding: 8px; background: var(--background-color-medium); border: 1px solid var(--border-color-medium); border-radius: 4px; font-size: 12px; color: var(--text-color-secondary); display: none;' 
+			'style': 'margin-top: 8px; padding: 8px; background: var(--background-color-medium); border: 1px solid var(--border-color-medium); border-radius: 4px; font-size: 12px; color: var(--text-color-secondary); display: none;'
 		}, [
 			_('Changing port state is available only for LAN ports')
 		])
 	];
-	
+
 	var modalContent = E('div', {}, [
 		E('p', {}, _('Enter new label for this port:')),
 		labelInputEl,
 		E('p', { 'style': 'margin-top: 1em;' }, _('Enter description (optional):')),
 		descriptionInputEl
 	].concat(statusSection).concat([infoText]));
-	
+
 	var restoreBtn = E('button', {
 		'class': 'cbi-button cbi-button-neutral',
 		'click': function(ev) {
@@ -749,7 +813,7 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 			labelInputEl.focus();
 		}
 	}, _('Restore Original'));
-	
+
 	var handleDownloadConfig = function() {
 		L.resolveDefault(fs.read(USER_PORTS_FILE), null).then(function(content) {
 			if (content) {
@@ -768,7 +832,7 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 			ui.addNotification(null, E('p', _('Download error: %s').format(err.message)), 'error');
 		});
 	};
-	
+
 	var handleUploadConfig = function(ev) {
 		var fileInput = E('input', {
 			'type': 'file',
@@ -777,26 +841,23 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 			'change': function(e) {
 				var file = e.target.files[0];
 				if (!file) return;
-				
+
 				var reader = new FileReader();
 				reader.onload = function(event) {
 					try {
 						var config = JSON.parse(event.target.result);
-						
+
 						if (!Array.isArray(config)) {
 							throw new Error(_('Invalid configuration format'));
 						}
-						
+
 						if (!validatePortsConfig(config)) {
 							throw new Error(_('Configuration validation failed'));
 						}
-						
+
 						ui.showModal(_('Restore configuration'), [
 							E('p', _('This will overwrite current ports configuration. Continue?')),
-							E('p', {}, [
-								E('strong', {}, _('File contains:')),
-								' ', config.length, ' ', _('ports')
-							]),
+							E('p', {}, N_(config.length, 'File contains: %d port', 'File contains: %d ports').format(config.length)),
 							E('div', { 'class': 'right' }, [
 								E('button', {
 									'class': 'cbi-button cbi-button-neutral',
@@ -831,31 +892,28 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 				reader.readAsText(file);
 			}
 		});
-		
+
 		document.body.appendChild(fileInput);
 		fileInput.click();
 		document.body.removeChild(fileInput);
 	};
-	
+
 	var handleRestoreBackup = function() {
 		L.resolveDefault(fs.read(USER_PORTS_BACKUP), null).then(function(backupContent) {
 			if (!backupContent) {
 				ui.addNotification(null, E('p', _('No backup file found')), 'warning');
 				return;
 			}
-			
+
 			try {
 				var backupConfig = JSON.parse(backupContent);
 				if (!validatePortsConfig(backupConfig)) {
-					throw new Error('Invalid backup configuration');
+					throw new Error(_('Invalid backup configuration'));
 				}
-				
+
 				ui.showModal(_('Restore from backup'), [
 					E('p', _('Restore configuration from backup file? This will overwrite current settings.')),
-					E('p', {}, [
-						E('strong', {}, _('Backup contains:')),
-						' ', backupConfig.length, ' ', _('ports')
-					]),
+					E('p', {}, N_(backupConfig.length, 'Backup contains: %d port', 'Backup contains: %d ports').format(backupConfig.length)),
 					E('div', { 'class': 'right' }, [
 						E('button', {
 							'class': 'cbi-button cbi-button-neutral',
@@ -873,11 +931,11 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 								}).then(function() {
 									return verifyFileSaved(USER_PORTS_FILE, backupContent);
 								}).then(function(ok) {
-									if (!ok) throw new Error('Verification failed');
+									if (!ok) throw new Error(_('Verification failed'));
 									return setFileReadOnly(USER_PORTS_FILE);
 								}).then(function() {
 									ui.hideModal();
-                                    popTimeout(null, E('p', _('Configuration restored from backup. Reloading...')), 5000, 'info');									
+                                    popTimeout(null, E('p', _('Configuration restored from backup. Reloading...')), 5000, 'info');
 									setTimeout(function() { window.location.reload(); }, 1500);
 								}).catch(function(err) {
 									ui.hideModal();
@@ -895,7 +953,7 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 			ui.addNotification(null, E('p', _('Error reading backup: %s').format(err.message)), 'error');
 		});
 	};
-	
+
 	var handleCreateBackup = function() {
 		L.resolveDefault(fs.read(USER_PORTS_FILE), null).then(function(content) {
 			if (!content) {
@@ -904,7 +962,7 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 			}
 			try {
 				var parsed = JSON.parse(content);
-				if (!validatePortsConfig(parsed)) throw new Error('invalid');
+				if (!validatePortsConfig(parsed)) throw new Error(_('Invalid configuration'));
 			} catch(e) {
 				ui.addNotification(null, E('p', _('Config file is corrupted, cannot create backup')), 'error');
 				return;
@@ -953,7 +1011,7 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 			'_restore_backup': 'cbi-button cbi-button-negative'
 		}
 	}).render();
-	
+
 	ui.showModal(modalTitle, [
 		modalContent,
 		E('div', { 'style': 'display: flex; justify-content: space-between; align-items: center;' }, [
@@ -976,15 +1034,15 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 					'click': function() {
 						var newLabel = labelInputEl.value.trim();
 						var newDescription = descriptionInputEl.value.trim();
-						
+
 						if (newLabel === '') {
 							newLabel = port.device;
 						}
-						
+
 						port.label = newLabel;
 						port.description = newDescription;
 						labelElement.textContent = newLabel;
-						
+
 						if (newDescription) {
 							descriptionElement.textContent = newDescription;
 							descriptionElement.style.display = 'block';
@@ -992,16 +1050,16 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 							descriptionElement.textContent = '';
 							descriptionElement.style.display = 'none';
 						}
-						
+
 						var newStatusEnabled = document.getElementById('port-status-up').checked;
 						var currentOperstate = port._currentOperstate || 'unknown';
 						var isCurrentlyEnabled = (currentOperstate !== 'disabled');
 						var statusChanged = isLanPort && (newStatusEnabled !== isCurrentlyEnabled);
-						
+
 						ui.showModal(null, E('p', { 'class': 'spinning' }, _('Saving configuration...')));
-						
+
 						var promises = [saveUserPorts(ports)];
-						
+
 						if (statusChanged) {
 							var newStatus = newStatusEnabled ? 'up' : 'down';
 							promises.push(
@@ -1010,25 +1068,25 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 										if (res && res.success) {
 											var newOperstate = newStatusEnabled ? 'idle' : 'disabled';
 											var statusColor = '#888';
-											var statusText = _('Down');
+											var statusText = _('Down', 'port status');
 											var statusAnimate = '';
-											
+
 											if (newOperstate === 'disabled') {
 												statusColor = '#FF204E'; // Red
-												statusText = _('Disabled');
+												statusText = _('Disabled', 'port status');
 											} else if (newOperstate === 'idle') {
 												statusColor = '#FFF455'; // Yellow
-												statusText = _('Idle');
+												statusText = _('Idle', 'port status');
 											}
-											
+
 											var statusDot = E('span', {
 												'style': 'display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background-color:' + statusColor + ';' + statusAnimate
 											});
-											
+
 											dom.content(statusElement, [ statusDot, statusText ]);
 											port._operstate = newOperstate;
 											port._currentOperstate = newOperstate;
-											
+
 											var msg = newStatusEnabled ? _('Port has been enabled successfully') : _('Port has been disabled successfully');
 											showPortsStatusTimeout(msg, 5000);
 										} else {
@@ -1040,7 +1098,7 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 									})
 							);
 						}
-						
+
 						Promise.all(promises).then(function() {
 							ui.hideModal();
 							showPortsStatusTimeout(_('Port configuration saved successfully'), 5000);
@@ -1054,12 +1112,12 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 			])
 		])
 	]);
-	
+
 	setTimeout(function() {
 		labelInputEl.focus();
 		labelInputEl.select();
 	}, 100);
-	
+
 	var handleKeydown = function(ev) {
 		if (ev.key === 'Enter') {
 			ev.preventDefault();
@@ -1073,14 +1131,14 @@ function showEditLabelModal(port, labelElement, descriptionElement, statusElemen
 			poll.start();
 		}
 	};
-	
+
 	labelInputEl.addEventListener('keydown', handleKeydown);
 	descriptionInputEl.addEventListener('keydown', handleKeydown);
 }
 
 function showDetailsModal(port) {
 	poll.stop();
-	ui.showModal(_('Port Details') + ': ' + port.device, [
+	ui.showModal(_('Port Details: %s').format(port.device), [
 		E('p', { 'class': 'spinning' }, _('Loading...'))
 	]);
 
@@ -1088,11 +1146,11 @@ function showDetailsModal(port) {
 		var rows = [
 			[_('Interface'), port.device],
 			[_('Link speed'), d.speed && d.speed !== 'unknown' ? d.speed + ' Mb/s' : _('unknown')],
-			[_('Duplex'), d.duplex || _('unknown')],
-			[_('Operstate'), d.operstate || _('unknown')],
-			[_('Carrier'), d.carrier === '1' ? _('present') : _('absent')],
-			[_('MTU'), d.mtu || _('unknown')],
-			[_('MAC'), d.mac || _('unknown')]
+			[_('Duplex'), translateDuplex(d.duplex)],
+			[_('Operstate'), translateOperstate(d.operstate)],
+			[_('Carrier'), d.carrier === '1' ? _('present', 'carrier state') : _('absent', 'carrier state')],
+			[_('MTU'), translateUnknown(d.mtu)],
+			[_('MAC'), translateUnknown(d.mac)]
 		];
 
 		var content = [
@@ -1119,7 +1177,7 @@ function showDetailsModal(port) {
 		// SFP and PoE (async)
 		content.push(E('div', { 'id': 'extra-details' }, E('p', { 'class': 'spinning' }, _('Checking SFP / PoE...'))));
 
-		ui.showModal(_('Port Details') + ': ' + port.device, content.concat([
+		ui.showModal(_('Port Details: %s').format(port.device), content.concat([
 			E('div', { 'class': 'right' }, [
 				E('button', {
 					'class': 'cbi-button cbi-button-neutral',
@@ -1136,7 +1194,7 @@ function showDetailsModal(port) {
 				extra.push(E('h4', {}, _('SFP Module')));
 				var sfpRows = Object.keys(s).map(function(k) {
 					return E('tr', { 'class': 'tr' }, [
-						E('td', { 'class': 'td left' }, k),
+						E('td', { 'class': 'td left' }, translateSfpKey(k)),
 						E('td', { 'class': 'td left' }, s[k])
 					]);
 				});
@@ -1146,7 +1204,7 @@ function showDetailsModal(port) {
 		}).then(function(poe) {
 			if (poe && poe[port.device]) {
 				extra.push(E('h4', {}, _('PoE Status')));
-				extra.push(E('p', {}, _('This port is PoE-capable. Status: ') + poe[port.device]));
+				extra.push(E('p', {}, _('This port is PoE-capable. Status: %s').format(translatePoeStatus(poe[port.device]))));
 			}
 			var el = document.getElementById('extra-details');
 			if (el) {
@@ -1161,7 +1219,7 @@ function showDetailsModal(port) {
 		});
 	}).catch(function(err) {
 		ui.showModal(_('Port Details'), [
-			E('p', { 'class': 'alert-message error' }, _('Failed to load details: ') + err.message),
+			E('p', { 'class': 'alert-message error' }, _('Failed to load details: %s').format(err.message)),
 			E('div', { 'class': 'right' }, [
 				E('button', { 'class': 'cbi-button', 'click': function() { ui.hideModal(); poll.start(); } }, _('Close'))
 			])
@@ -1172,14 +1230,14 @@ function showDetailsModal(port) {
 function makeEditable(element, descriptionElement, statusElement, port, ports) {
 	element.style.cursor = 'pointer';
 	element.title = _('Click to edit label');
-	
+
 	element.addEventListener('click', function(ev) {
 		if (isDragging)
 			return;
-		
+
 		ev.stopPropagation();
 		ev.preventDefault();
-		
+
 		showEditLabelModal(port, element, descriptionElement, statusElement, ports);
 	});
 }
@@ -1440,7 +1498,7 @@ return baseclass.extend({
 					description: ''
 				};
 			});
-			
+
 			if (initialConfig.length > 0) {
 				console.log('Creating initial port configuration with', initialConfig.length, 'ports');
 				saveUserPorts(initialConfig).then(function() {
@@ -1448,7 +1506,7 @@ return baseclass.extend({
 				}).catch(function(err) {
 					console.error('Failed to create initial configuration:', err);
 				});
-				
+
 				userConfig = initialConfig;
 			}
 		} else {
@@ -1463,9 +1521,9 @@ return baseclass.extend({
 			'class': 'ports-operation-status'
 		});
 
-		var container = E('div', { 
+		var container = E('div', {
 			'class': 'ports-container',
-			'style': 'display:grid;grid-template-columns:repeat(auto-fit, minmax(70px, 1fr));margin-bottom:1em' 
+			'style': 'display:grid;grid-template-columns:repeat(auto-fit, minmax(70px, 1fr));margin-bottom:1em'
 		});
 
 		var wrapper = E('div', {}, [ statusBar, container ]);
@@ -1477,13 +1535,13 @@ return baseclass.extend({
 			    pmap = port.netdev ? port_map[port.netdev.getName()] : null,
 			    pzones = (pmap && pmap.zones.length) ? pmap.zones.sort(function(a, b) { return L.naturalCompare(a.getName(), b.getName()) }) : [ null ];
 
-			var labelDiv = E('div', { 
-				'class': 'ifacebox-head port-label', 
-				'style': 'font-weight:bold; position: relative; z-index: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0.25em 0.5em;' 
+			var labelDiv = E('div', {
+				'class': 'ifacebox-head port-label',
+				'style': 'font-weight:bold; position: relative; z-index: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0.25em 0.5em;'
 			}, [ port.label || port.device ]);
 
-			var descriptionDiv = E('div', { 
-				'class': 'ifacebox-body port-description', 
+			var descriptionDiv = E('div', {
+				'class': 'ifacebox-body port-description',
 				'style': 'font-size:70%; color: var(--text-color-secondary); padding: 0.2em 0.5em; min-height: 1.2em; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; cursor: help; display: ' + (port.description ? 'block' : 'none'),
 				'title': port.description || ''
 			}, [ port.description || '' ]);
@@ -1492,46 +1550,46 @@ return baseclass.extend({
 			var operstate = portsStatus[deviceForStatus] || 'unknown';
 
 			var statusColor = '#ccc';
-			var statusText = _('Down');
+			var statusText = _('Down', 'port status');
 			var statusAnimate = '';
-			
+
 			if (operstate === 'disabled') {
 				statusColor = '#FF204E'; // Red
-				statusText = _('Disabled');
+				statusText = _('Disabled', 'port status');
 			} else if (operstate === 'down') {
 				statusColor = '#ccc'; // Gray
-				statusText = _('Down');
+				statusText = _('Down', 'port status');
 			} else if (operstate === 'idle') {
 				statusColor = '#FFA500'; // Orange - idle
-				statusText = _('Idle');
+				statusText = _('Idle', 'port status');
 			} else if (operstate === 'active') {
 				statusColor = '#39FF13'; // Light green - active
-				statusText = _('Active');
+				statusText = _('Active', 'port status');
 				statusAnimate = 'animation: status-blink 0.8s infinite;';
 			} else {
 				statusColor = '#ccc';
-				statusText = _('Unknown');
+				statusText = _('Unknown', 'port status');
 			}
-			
+
 			var statusDot = E('span', {
 				'style': 'display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background-color:' + statusColor + ';' + statusAnimate
 			});
-			
-			var statusElement = E('span', { 
+
+			var statusElement = E('span', {
 				'style': 'font-size: 85%; display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;'
 			}, [ statusDot, statusText ]);
-			
+
 			port._operstate = operstate;
 			port._currentOperstate = operstate;
 			port._isLanPort = true;
 
-			var portBox = E('div', { 
-				'class': 'ifacebox', 
-				'style': 'margin:.25em;min-width:70px;max-width:100px; user-select: none;' 
+			var portBox = E('div', {
+				'class': 'ifacebox',
+				'style': 'margin:.25em;min-width:70px;max-width:100px; user-select: none;'
 			}, [
 				labelDiv,
 				descriptionDiv,
-				E('div', { 
+				E('div', {
 					'class': 'ifacebox-body',
 					'style': 'overflow: hidden; text-overflow: ellipsis; white-space: nowrap;'
 				}, [
@@ -1539,8 +1597,8 @@ return baseclass.extend({
 					E('br'),
 					E('span', {
 						'style': 'display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;',
-						'title': carrier ? 
-							(speed > 0 && duplex ? _('Speed: %d Mibit/s, Duplex: %s').format(speed, duplex) : _('Connected')) : 
+						'title': carrier ?
+							(speed > 0 && duplex ? _('Speed: %d Mbit/s, Duplex: %s').format(speed, translateDuplex(duplex)) : _('Connected')) :
 							_('no link')
 					}, [
 						formatSpeed(carrier, speed, duplex)
@@ -1555,7 +1613,7 @@ return baseclass.extend({
 					})),
 					E('span', { 'class': 'cbi-tooltip left' }, [ renderNetworksTooltip(pmap) ])
 				]),
-				E('div', { 
+				E('div', {
 					'class': 'ifacebox-body',
 					'style': 'padding: 0.15em 0.5em; text-align: center; border-top: 1px solid var(--border-color-medium); border-bottom: 1px solid var(--border-color-medium); background: transparent; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;'
 				}, [
@@ -1597,7 +1655,7 @@ return baseclass.extend({
 
 			makeEditable(labelDiv, descriptionDiv, statusElement, port, known_ports);
 			makeDraggable(portBox, port, container, known_ports);
-			
+
 			container.appendChild(portBox);
 		});
 

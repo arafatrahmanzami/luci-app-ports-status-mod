@@ -1,0 +1,549 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-ports-status-mod 1.0.15\n"
+"POT-Creation-Date: 2026-12-08 01:02+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:386
+msgid "%s (H)"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:453
+msgid "(no interfaces attached)"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1567
+msgctxt "port status"
+msgid "Active"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:916
+msgid "Backup contains: %d port"
+msgid_plural "Backup contains: %d ports"
+msgstr[0] ""
+msgstr[1] ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:983
+msgid "Backup creation failed: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:977
+msgid "Backup file created: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:950
+msgid "Backup file is corrupted: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:980
+msgid "Backup write verification failed!"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:868
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:924
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1030
+msgid "Cancel"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:614
+msgid "Cannot make config file writable. Check /etc permissions."
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:595
+msgid "Cannot save empty configuration"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1151
+msgid "Carrier"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:774
+msgid "Change port state"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:796
+msgid "Changing port state is available only for LAN ports"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1178
+msgid "Checking SFP / PoE..."
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1232
+msgid "Click to edit label"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1185
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1224
+msgid "Close"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:432
+msgid "Collisions seen"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:967
+msgid "Config file is corrupted, cannot create backup"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:829
+msgid "Configuration file not found"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:938
+msgid "Configuration restored from backup. Reloading..."
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:875
+msgid "Configuration restored successfully. Reloading..."
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:855
+msgid "Configuration validation failed"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:414
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1601
+msgid "Connected"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:991
+msgid "Create backup .bak"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:764
+msgid "Device: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:789
+msgid "Disable port"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:785
+msgid "Disable this port"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1076
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1558
+msgctxt "port status"
+msgid "Disabled"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1071
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1553
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1561
+msgctxt "port status"
+msgid "Down"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:832
+msgid "Download error: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1149
+msgid "Duplex"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:693
+msgid "Edit Port Label"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:781
+msgid "Enable port"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:777
+msgid "Enable this port"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:803
+msgid "Enter description (optional):"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:801
+msgid "Enter new label for this port:"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1097
+msgid "Error changing port status"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:953
+msgid "Error reading backup: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:986
+msgid "Error reading config: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1093
+msgid "Failed to change port status"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1222
+msgid "Failed to load details: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:860
+msgid "File contains: %d port"
+msgid_plural "File contains: %d ports"
+msgstr[0] ""
+msgstr[1] ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:881
+msgid "File restore failed: %s"
+msgstr ""
+
+#: root/usr/share/rpcd/acl.d/luci-app-ports-status-mod.json:3
+msgid "Grant access to ports-status-mod RPC methods"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1167
+msgid "Hardware statistics"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1079
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1564
+msgctxt "port status"
+msgid "Idle"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1147
+msgid "Interface"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:889
+msgid "Invalid JSON file: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:911
+msgid "Invalid backup configuration"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:596
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:965
+msgid "Invalid configuration"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:851
+msgid "Invalid configuration format"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:768
+msgid "Label max 9 chars, description max 50 chars."
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1148
+msgid "Link speed"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1142
+msgid "Loading..."
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1153
+msgid "MAC"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1152
+msgid "MTU"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1216
+msgid "No SFP or PoE data for this port."
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:904
+msgid "No backup file found"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:960
+msgid "No config file to backup"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:441
+msgid "No zone assigned"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1150
+msgid "Operstate"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:766
+msgid "Original label: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:473
+msgid "Part of network:"
+msgid_plural "Part of networks:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:441
+msgid "Part of zone %q"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1206
+msgid "PoE Status"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1440
+msgid "Port %d"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1221
+msgid "Port Details"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1141
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1180
+msgid "Port Details: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:521
+msgid "Port config file is corrupted. Use \"Restore backup .bak\" from edit modal."
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:528
+msgid "Port config parse error. Use \"Restore backup .bak\" from edit modal."
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1104
+msgid "Port configuration saved successfully"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1090
+msgid "Port has been disabled successfully"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1090
+msgid "Port has been enabled successfully"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:475
+msgid "Port is not part of any network"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1357
+msgid "Port order saved"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1392
+msgid "Port status"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:183
+msgid "RX power"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:425
+msgid "Receive dropped"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:424
+msgid "Receive errors"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:421
+msgid "Received bytes"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:423
+msgid "Received multicast"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:422
+msgid "Received packets"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:885
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:946
+msgid "Restore"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:815
+msgid "Restore Original"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:994
+msgid "Restore backup .bak"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:858
+msgid "Restore configuration"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:915
+msgid "Restore configuration from backup file? This will overwrite current settings."
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:942
+msgid "Restore failed: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:914
+msgid "Restore from backup"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1194
+msgid "SFP Module"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1111
+msgid "Save"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:992
+msgid "Save .json file"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:587
+msgid "Save operation locked"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:623
+msgid "Save verification failed - file content mismatch!"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1059
+msgid "Saving configuration..."
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1639
+msgid "Show port details"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:391
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1601
+msgid "Speed: %d Mbit/s, Duplex: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:179
+msgid "TX bias"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:181
+msgid "TX power"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:175
+msgid "Temperature"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1207
+msgid "This port is PoE-capable. Status: %s"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:859
+msgid "This will overwrite current ports configuration. Continue?"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:430
+msgid "Transmit dropped"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:429
+msgid "Transmit errors"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:427
+msgid "Transmitted bytes"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:428
+msgid "Transmitted packets"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1571
+msgctxt "port status"
+msgid "Unknown"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:993
+msgid "Upload .json file"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:770
+msgid "User settings are saved to the /etc/user_defined_ports.json file."
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:934
+msgid "Verification failed"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:177
+msgid "Voltage"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1151
+msgctxt "carrier state"
+msgid "absent"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:159
+msgctxt "operstate"
+msgid "dormant"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:157
+msgctxt "operstate"
+msgid "down"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:141
+msgid "full duplex"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:143
+msgid "half duplex"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:161
+msgctxt "operstate"
+msgid "lower layer down"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:414
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1602
+msgid "no link"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:163
+msgctxt "operstate"
+msgid "not present"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1151
+msgctxt "carrier state"
+msgid "present"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:191
+msgctxt "PoE status"
+msgid "supported"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1629
+msgid "swconfig port"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:134
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:145
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:147
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:1148
+msgid "unknown"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:165
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:167
+msgctxt "operstate"
+msgid "unknown"
+msgstr ""
+
+#: root/usr/share/luci-app-ports-status-mod/29_ports.js:155
+msgctxt "operstate"
+msgid "up"
+msgstr ""
